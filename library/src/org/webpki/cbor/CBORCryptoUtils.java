@@ -26,6 +26,7 @@ import org.webpki.crypto.CertificateUtil;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
 import org.webpki.crypto.CryptoException;
 import org.webpki.crypto.EncryptionCore;
+import org.webpki.crypto.HashAlgorithms;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 import static org.webpki.cbor.CBORCryptoConstants.*;
@@ -89,6 +90,18 @@ public class CBORCryptoUtils {
             array.add(new CBORBytes(CertificateUtil.getBlobFromCertificate(cert)));
         }
         return array;
+    }
+
+    /**
+     * Get COSE SHA-256 thumbprint of a public key in JCE format.
+     * <p>
+     * https://www.rfc-editor.org/rfc/rfc9679.html
+     * </p>
+     * @param publicKey The public key.
+     * @return A 32-bit thumbprint.
+     */
+    public static byte[] getThumbPrint(PublicKey publicKey) {
+        return HashAlgorithms.SHA256.digest(CBORPublicKey.convert(publicKey).encode());
     }
 
     /**
