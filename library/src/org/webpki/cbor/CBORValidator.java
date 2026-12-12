@@ -138,7 +138,7 @@ public abstract class CBORValidator <T extends CBORValidator<T>> {
     void validateOneSignature(CBORMap csfContainer, CBORObject signedObject) {
 
         // Get the signature value and remove it from the (map) object.
-        CBORObject signatureValue = csfContainer.remove(CSF_SIGNATURE_LBL);
+        CBORObject signatureValue = csfContainer.remove(CSF_SIGNATURE_VALUE_LBL);
 
         // Fetch optional keyId.
         CBORObject optionalKeyId = CBORCryptoUtils.getKeyId(csfContainer);
@@ -158,7 +158,7 @@ public abstract class CBORValidator <T extends CBORValidator<T>> {
         csfContainer.checkForUnread();
 
         // Restore object.
-        csfContainer.set(CSF_SIGNATURE_LBL, signatureValue);
+        csfContainer.set(CSF_SIGNATURE_VALUE_LBL, signatureValue);
     }
 
     /**

@@ -222,7 +222,7 @@ public abstract class CBORSigner <T extends CBORSigner<?>> {
         }
 
         // Finally, sign all but the signature label and associated value.
-        csfContainer.set(CSF_SIGNATURE_LBL, new CBORBytes(coreSigner(objectToSign.encode())));
+        csfContainer.set(CSF_SIGNATURE_VALUE_LBL, new CBORBytes(coreSigner(objectToSign.encode())));
 
         // Multi signatures needs restoring possible previous signatures.
         if (previousSignatures != null) {

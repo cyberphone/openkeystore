@@ -174,9 +174,9 @@ public interface CBORCryptoConstants {
     CBORInt CXF_CERT_PATH_LBL        = new CBORInt(5);
 
     /**
-     * CSF "signature" label (6).
+     * CSF "signatureValue" label (6).
      */
-    CBORInt CSF_SIGNATURE_LBL        = new CBORInt(6);
+    CBORInt CSF_SIGNATURE_VALUE_LBL  = new CBORInt(6);
     
     /**
      * CEF "ephemeralKey" label (7).
