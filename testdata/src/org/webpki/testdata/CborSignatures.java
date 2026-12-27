@@ -163,13 +163,13 @@ public class CborSignatures {
                             possibleSignature.get(CBORCryptoConstants.CXF_ALGORITHM_LBL);
                     if (!(alg instanceof CBORInt)) continue;
                 }
-                if (possibleSignature.containsKey(CBORCryptoConstants.CSF_SIGNATURE_LBL)) {
+                if (possibleSignature.containsKey(CBORCryptoConstants.CSF_SIGNATURE_VALUE_LBL)) {
                     CBORObject sig =
-                            possibleSignature.get(CBORCryptoConstants.CSF_SIGNATURE_LBL);
+                            possibleSignature.get(CBORCryptoConstants.CSF_SIGNATURE_VALUE_LBL);
                     if (!(sig instanceof CBORBytes)) continue;
                 }
                 // This is with 99% certainty a CSF signature.  Bump the signature value.
-                possibleSignature.remove(CBORCryptoConstants.CSF_SIGNATURE_LBL);
+                possibleSignature.remove(CBORCryptoConstants.CSF_SIGNATURE_VALUE_LBL);
                 return signedObject.toString();
             }
         }
